@@ -562,7 +562,9 @@ function initLookbookTrack() {
 // 08. Render Products Catalog WITH PRODUCT IMAGES
 function filterShopCategory(cat) {
     document.querySelectorAll('.shop-tab').forEach(t => {
-        t.classList.toggle('active', t.innerText === cat);
+        const selected = t.dataset.category === cat;
+        t.classList.toggle('active', selected);
+        t.setAttribute('aria-pressed', String(selected));
     });
 
     if (cat === 'ALL') {

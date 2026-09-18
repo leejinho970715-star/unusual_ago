@@ -9,7 +9,7 @@ new vm.Script(fs.readFileSync('section-motion.js', 'utf8'));
 const portraits = [...app.matchAll(/fashionImg:\s*['"](assets\/types\/[^'"]+)['"]/g)].map(m => m[1]);
 assert.equal(portraits.length, 16, 'Every MBTI type needs a portrait');
 assert.equal(new Set(portraits).size, 16, 'Every MBTI portrait must be distinct');
-assert(html.includes('<title>unusual ago</title>'));
+assert(html.includes('<title>unusual ago | MBTI 패션 테스트 · Y2K 스타일 컬렉션</title>'));
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 assert.equal(new Set(ids).size, ids.length, 'HTML IDs must be unique');
 for (const match of html.matchAll(/href="#([^"]+)"/g)) assert(ids.includes(match[1]), `Missing anchor ${match[1]}`);
@@ -37,4 +37,21 @@ for (let bits=0; bits<16; bits++) {
   results.add(expected);
 }
 assert.equal(results.size,16);
+// Verify the actual button markup and filtering stay in sync despite display labels.
+const shopTabs = [...html.matchAll(/<button class="shop-tab[^"]*" data-category="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(([, category, label]) => ({
+  dataset: { category }, innerText: label, selected: false,
+  classList: { toggle(name, value) { this.owner.selected = value; } },
+  setAttribute(name, value) { this[name] = value; }
+}));
+assert.equal(shopTabs.length, 7);
+shopTabs.forEach(tab => { tab.classList.owner = tab; });
+context.document.querySelectorAll = selector => selector === '.shop-tab' ? shopTabs : [];
+for (const tab of shopTabs) {
+  vm.runInContext(`filterShopCategory(${JSON.stringify(tab.dataset.category)})`, context);
+  assert.equal(shopTabs.filter(item => item.selected).length, 1);
+  assert.equal(tab.selected, true, `${tab.innerText} must be active`);
+  assert.equal(tab['aria-pressed'], 'true');
+  const expectedCount = vm.runInContext(`PRODUCTS_CATALOG.filter(p => ${JSON.stringify(tab.dataset.category)} === 'ALL' || p.category === ${JSON.stringify(tab.dataset.category)} || p.badge === ${JSON.stringify(tab.dataset.category)}).length`, context);
+  assert.equal((element('product-grid').innerHTML.match(/class="product-card-adv"/g) || []).length, expectedCount);
+}
 console.log(`PASS: JavaScript syntax, ${ids.length} unique IDs, local links, ${refs.size} asset references, 16 MBTI combinations, malformed storage fallback.`);

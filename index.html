@@ -3,8 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>unusual ago</title>
+    <title>unusual ago | MBTI 패션 테스트 · Y2K 스타일 컬렉션</title>
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="theme-color" content="#f5df32">
+    <meta name="google-site-verification" content="4gqcY8VKXoFV2Ivc0zIj8YERD2zuq1ypm4NwhUWCjb8" />
     <link rel="canonical" href="https://leejinho970715-star.github.io/unusual_ago/">
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
@@ -12,8 +14,8 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ko_KR">
     <meta property="og:site_name" content="unusual ago">
-    <meta property="og:title" content="unusual ago">
-    <meta property="og:description" content="2026 FALL — INSIDE MY TYPE. 16가지 MBTI, 나다운 Y2K 스타일.">
+    <meta property="og:title" content="unusual ago | MBTI 패션 테스트 · Y2K 스타일 컬렉션">
+    <meta property="og:description" content="16가지 MBTI별 패션 무드를 unusual ago에서 만나보세요. 패션 타입 테스트, 가을 시즌 Y2K 룩북, 스타일 매칭과 의상 큐레이션으로 나다운 스타일을 찾아보세요.">
     <meta property="og:url" content="https://leejinho970715-star.github.io/unusual_ago/">
     <meta property="og:image" content="https://leejinho970715-star.github.io/unusual_ago/assets/og-unusual-ago.jpg">
     <meta property="og:image:width" content="1200">
@@ -21,11 +23,11 @@
     <meta property="og:image:type" content="image/jpeg">
     <meta property="og:image:alt" content="unusual ago 옐로우 로고와 Y2K 패션 화보 — 2026 FALL INSIDE MY TYPE">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="unusual ago">
-    <meta name="twitter:description" content="2026 FALL — INSIDE MY TYPE. 16가지 MBTI, 나다운 Y2K 스타일.">
+    <meta name="twitter:title" content="unusual ago | MBTI 패션 테스트 · Y2K 스타일 컬렉션">
+    <meta name="twitter:description" content="16가지 MBTI별 패션 무드를 unusual ago에서 만나보세요. 패션 타입 테스트, 가을 시즌 Y2K 룩북, 스타일 매칭과 의상 큐레이션으로 나다운 스타일을 찾아보세요.">
     <meta name="twitter:image" content="https://leejinho970715-star.github.io/unusual_ago/assets/og-unusual-ago.jpg">
     <meta name="twitter:image:alt" content="unusual ago 옐로우 로고와 Y2K 패션 화보">
-    <meta name="description" content="WEAR YOUR TYPE. 스트리트 엣지와 16 MBTI 퍼스널리티 패션 무드의 만남. unusual ago 공식 컬렉션">
+    <meta name="description" content="16가지 MBTI별 패션 무드를 unusual ago에서 만나보세요. 패션 타입 테스트, 가을 시즌 Y2K 룩북, 스타일 매칭과 의상 큐레이션으로 나다운 스타일을 찾아보세요.">
 
     <!-- unusual ago Y2K display typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -285,13 +287,13 @@
             </div>
 
             <div class="shop-tabs">
-                <button class="shop-tab active" onclick="filterShopCategory('ALL')">ALL</button>
-                <button class="shop-tab" onclick="filterShopCategory('NEW')">NEW 2026</button>
-                <button class="shop-tab" onclick="filterShopCategory('BEST')">BEST SELLER</button>
-                <button class="shop-tab" onclick="filterShopCategory('OUTER')">OUTER</button>
-                <button class="shop-tab" onclick="filterShopCategory('TOP')">TOP</button>
-                <button class="shop-tab" onclick="filterShopCategory('BOTTOM')">BOTTOM</button>
-                <button class="shop-tab" onclick="filterShopCategory('ACC')">ACC</button>
+                <button class="shop-tab active" data-category="ALL" aria-pressed="true" onclick="filterShopCategory('ALL')">ALL</button>
+                <button class="shop-tab" data-category="NEW" aria-pressed="false" onclick="filterShopCategory('NEW')">NEW 2026</button>
+                <button class="shop-tab" data-category="BEST" aria-pressed="false" onclick="filterShopCategory('BEST')">BEST SELLER</button>
+                <button class="shop-tab" data-category="OUTER" aria-pressed="false" onclick="filterShopCategory('OUTER')">OUTER</button>
+                <button class="shop-tab" data-category="TOP" aria-pressed="false" onclick="filterShopCategory('TOP')">TOP</button>
+                <button class="shop-tab" data-category="BOTTOM" aria-pressed="false" onclick="filterShopCategory('BOTTOM')">BOTTOM</button>
+                <button class="shop-tab" data-category="ACC" aria-pressed="false" onclick="filterShopCategory('ACC')">ACC</button>
             </div>
 
             <!-- Product Grid with Product Images -->
