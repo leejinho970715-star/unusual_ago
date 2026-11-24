@@ -8,22 +8,44 @@ for(const file of ['about.html','pitch.html']){
  for(const [,ref] of html.matchAll(/(?:src|href)="([^"#]+)"/g))if(!ref.startsWith('http'))assert(fs.existsSync(ref.split('#')[0]),ref);
 }
 function harness(file,root,count){
- const elements=new Map(), timers=new Map();let timerId=0;
- const node=id=>{if(!elements.has(id))elements.set(id,{listeners:{},style:{},clientHeight:600,clientWidth:900,scrollTop:0,scrollLeft:0,children:[],addEventListener(name,fn){this.listeners[name]=fn;},setAttribute(name,value){this[name]=value;},scrollTo(value){this.scrollTop=value.top??this.scrollTop;this.scrollLeft=value.left??this.scrollLeft;}});return elements.get(id);};
- node(root).children=Array.from({length:count},()=>({}));
- const document={hidden:false,listeners:{},getElementById:node,addEventListener(name,fn){this.listeners[name]=fn;}};
- const context=vm.createContext({document,matchMedia:()=>({matches:false,addEventListener(){}}),setTimeout:fn=>{const id=++timerId;timers.set(id,fn);return id;},clearTimeout:id=>timers.delete(id),IntersectionObserver:class{constructor(fn){this.fn=fn;}observe(){this.fn([{isIntersecting:true}]);}},ResizeObserver:class{observe(){}}});
+ const elements=new Map(), timers=new Map();let timerId=0, created=0, now=1000;
+ const node=id=>{if(!elements.has(id)){
+  const classes=new Set();
+  elements.set(id,{listeners:{},dataset:{},style:{setProperty(name,value){this[name]=value;}},classList:{add:name=>classes.add(name),remove:name=>classes.delete(name),contains:name=>classes.has(name),toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},clientHeight:600,clientWidth:900,scrollTop:0,scrollLeft:0,children:[],addEventListener(name,fn){this.listeners[name]=fn;},setAttribute(name,value){this[name]=value;},getAttribute(name){return this[name]||'Photo';},append(child){this.children.push(child);},querySelector(){return this.image??= {};},setPointerCapture(id){this.pointer=id;},hasPointerCapture(id){return this.pointer===id;},releasePointerCapture(){this.pointer=null;},scrollTo(value){this.scrollTop=value.top??this.scrollTop;this.scrollLeft=value.left??this.scrollLeft;}});
+ }return elements.get(id);};
+ node(root).children=Array.from({length:count},(_,i)=>node(`slide-${i}`));
+ const document={hidden:false,listeners:{},getElementById:node,createElement:()=>node(`created-${created++}`),addEventListener(name,fn){this.listeners[name]=fn;}};
+ const context=vm.createContext({document,performance:{now:()=>now},matchMedia:()=>({matches:false,addEventListener(){}}),setTimeout:fn=>{const id=++timerId;timers.set(id,fn);return id;},clearTimeout:id=>timers.delete(id),IntersectionObserver:class{constructor(fn){this.fn=fn;}observe(){this.fn([{isIntersecting:true,intersectionRatio:1}]);}},ResizeObserver:class{observe(){}}});
  vm.runInContext(fs.readFileSync(file,'utf8'),context);
- return{node,document,timers};
+ return{node,document,timers,advance(ms){now+=ms;}};
 }
 const about=harness('about.js','process-gallery',10);
 assert.equal(about.node('process-play')['aria-pressed'],'true');
 about.node('process-next').listeners.click();
-assert.equal(about.node('process-status').textContent,'2 / 10');
+assert.equal(about.node('process-status').textContent,'02 / 10');
+assert.equal(about.node('slide-1').inert,false);
+assert.equal(about.node('slide-0')['aria-hidden'],'true');
+assert.equal(about.node('process-pagination').children.length,10);
 assert.equal(about.node('process-play')['aria-pressed'],'false');
 about.node('process-gallery').listeners.keydown({key:'End',preventDefault(){}});
-assert.equal(about.node('process-gallery').scrollTop,5400);
-about.node('process-next').listeners.click();assert.equal(about.node('process-status').textContent,'1 / 10');
+assert.equal(about.node('slide-9').classList.contains('is-current'),true);
+about.node('process-next').listeners.click();assert.equal(about.node('process-status').textContent,'01 / 10');
+// A wheel gesture advances only once; scrolling outward at the end is released.
+let prevented=false;
+const wheel={deltaY:100,deltaX:0,deltaMode:0,preventDefault(){prevented=true;}};
+about.node('process-gallery').listeners.wheel(wheel);
+about.node('process-gallery').listeners.wheel(wheel);
+assert.equal(about.node('process-status').textContent,'02 / 10');assert(prevented);
+about.node('process-gallery').listeners.keydown({key:'End',preventDefault(){}});
+about.advance(1000);prevented=false;about.node('process-gallery').listeners.wheel(wheel);assert.equal(prevented,false);
+// Vertical drag wraps to the first card; horizontal/cancelled gestures do not move.
+const pointer={isPrimary:true,button:0,pointerId:1,clientX:80,clientY:200};
+about.node('process-gallery').listeners.pointerdown(pointer);
+about.node('process-gallery').listeners.pointerup({...pointer,type:'pointerup',clientY:100});
+assert.equal(about.node('process-status').textContent,'01 / 10');
+about.node('process-gallery').listeners.pointerdown(pointer);
+about.node('process-gallery').listeners.pointercancel({...pointer,type:'pointercancel',clientY:100});
+assert.equal(about.node('process-status').textContent,'01 / 10');
 about.node('process-play').listeners.click();assert.equal(about.node('process-play')['aria-pressed'],'true');
 about.document.hidden=true;about.document.listeners.visibilitychange();assert.equal(about.timers.size,0);
 const deck=harness('pitch.js','deck',11);
@@ -36,4 +58,4 @@ deck.document.listeners.keydown({key:'Home',target:{tagName:'MAIN'},preventDefau
 assert.equal(deck.node('deck-play')['aria-pressed'],'false');assert.equal(deck.node('deck-status').textContent,'1 / 11');
 assert.equal((fs.readFileSync('about.html','utf8').match(/class="process-slide"/g)||[]).length,10);
 assert.equal((fs.readFileSync('pitch.html','utf8').match(/class="slide[ "]/g)||[]).length,11);
-console.log('PASS: About/deck assets, 10 gallery photos, 11 slides, playback/pause, wrap, visibility pause, keyboard navigation and boundaries.');
+console.log('PASS: About/deck assets, 10 animated gallery cards, pagination, wheel lock, swipe/cancel, playback/pause, 11 slides, keyboard navigation and boundaries.');
