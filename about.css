@@ -73,3 +73,9 @@
   .is-enhanced .process-slide,.is-enhanced .process-photo img,.is-enhanced .process-caption,.process-arrows button{transition:none;transform:none!important}
   .is-enhanced[data-playing=true] .process-step[aria-current=true]::after{animation:none}
 }
+@media(max-width:380px){
+  .process-shell .process-controls{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .process-position{grid-column:1;grid-row:1}
+  .process-arrows{grid-column:2;grid-row:1}
+  .process-controls #process-play{grid-column:1/-1;grid-row:2;width:100%;margin:2px 4px 4px 0}
+}
