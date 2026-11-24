@@ -1,0 +1,16 @@
+# Pitch deck 3D experience icons
+
+Generated with the built-in image_gen tool on 2026-11-24. Transparent alpha preserved; optimized to 384×384 PNG for web use. Decorative icons accompany existing descriptive text.
+
+## assets/icons/discover-3d.png
+
+Use case: illustration-story. Asset: one standalone 3D icon for a dark Y2K fashion website pitch deck, matching a cohesive icon family. Subject: a single chunky floating rounded-square charcoal control panel with four yellow tactile toggle switches arranged in two rows and a small shiny chrome four-point sparkle hovering beside it; metaphor for choosing a personal fashion type. Premium playful 3D object render, softly beveled inflated shapes, exact palette acid yellow #f5df32, charcoal #20211d and polished silver chrome, consistent elevated three-quarter isometric view, subtle upper-left studio highlights and soft realistic contact shading. Strong readable silhouette, visually centered compact composition occupying 75% of square canvas, ample safe margin. TRANSPARENT background with real alpha, no backdrop, no ground plane or rectangular card behind the object. No text, letters, numbers, labels, logos or watermark. One icon only, no icon sheet, no duplicates. Square aspect ratio.
+
+## assets/icons/explore-3d.png
+
+Use case: illustration-story. Asset: one standalone 3D icon for a dark Y2K fashion website pitch deck, matching a cohesive icon family. Subject: a shiny silver chrome clothing hanger supporting two overlapping stylized garment swatch cards, one acid-yellow folded tee silhouette and one charcoal jacket silhouette, with a small yellow four-point star; metaphor for exploring a fashion collection. Premium playful 3D object render, softly beveled inflated shapes, exact palette acid yellow #f5df32, charcoal #20211d and polished silver chrome, consistent elevated three-quarter isometric view, subtle upper-left studio highlights and soft realistic contact shading. Strong readable silhouette, visually centered compact composition occupying 75% of square canvas, ample safe margin. TRANSPARENT background with real alpha, no backdrop, no ground plane or rectangular card behind the object. No text, letters, numbers, labels, logos or watermark. One icon only, no icon sheet, no duplicates. Square aspect ratio.
+
+## assets/icons/connect-3d.png
+
+Use case: illustration-story. Asset: one standalone 3D icon for a dark Y2K fashion website pitch deck, matching a cohesive icon family. Subject: two chunky interlocking chain links, one glossy acid-yellow and the other polished silver chrome, with a tiny charcoal four-point star; metaphor for connecting different fashion styles. Premium playful 3D object render, softly beveled inflated shapes, exact palette acid yellow #f5df32, charcoal #20211d and polished silver chrome, consistent elevated three-quarter isometric view, subtle upper-left studio highlights and soft realistic contact shading. Strong readable silhouette, visually centered compact composition occupying 75% of square canvas, ample safe margin. TRANSPARENT background with real alpha, no backdrop, no ground plane or rectangular card behind the object. No text, letters, numbers, labels, logos or watermark. One icon only, no icon sheet, no duplicates. Square aspect ratio.
+

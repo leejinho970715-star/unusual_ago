@@ -8,6 +8,13 @@ em,i{font-style:normal}
 em,i{font-style:normal}.deck-nav>a:last-child{color:#000}.deck-controls>a{font-weight:700}@media(max-width:700px){.deck-controls>a{font-size:12px;padding:8px 10px}.deck-controls{gap:8px!important}.deck-controls button{padding:8px}.deck-controls #deck-status{font-size:12px}}
 
 /* Let each photo define its frame instead of fitting it into a fixed height. */
+.experience-cards article{display:grid;grid-template-columns:minmax(0,1fr) 96px;column-gap:12px;align-content:start}
+.experience-cards .experience-icon{grid-column:2;grid-row:1/3;display:block;width:96px;height:96px;object-fit:contain;align-self:center;filter:drop-shadow(0 8px 12px #0004)}
+.experience-cards article>span{grid-column:1;grid-row:1;align-self:end}
+.experience-cards h3{grid-column:1;grid-row:2;align-self:start}
+.experience-cards article>p{grid-column:1/-1}
+@media(max-width:1000px){.experience-cards article{grid-template-columns:minmax(0,1fr) 72px}.experience-cards .experience-icon{width:72px;height:72px}.experience-cards h3{font-size:20px}}
+@media(max-width:700px){.experience-cards article{grid-template-columns:minmax(0,1fr) 88px}.experience-cards .experience-icon{width:88px;height:88px}.experience-cards h3{margin-bottom:8px}.experience-cards article>p{margin-top:8px}}
 h1,h2{font-size:clamp(28px,calc(5.5vw - 20px),66px)}
 h1{font-size:clamp(32px,calc(7vw - 20px),90px)}
 .slide>img,.duo img,.four-cards img,.detail-images img{display:block;width:100%;height:auto;max-height:none;object-fit:cover;background:transparent;align-self:center}
