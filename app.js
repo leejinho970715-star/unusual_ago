@@ -60,15 +60,15 @@ const MBTI_MATRIX = {
         code: 'ENTP',
         name: 'THE VISIONARY',
         group: 'analysts',
-        mood: 'Experimental',
-        examples: '비대칭 커팅, 네온 포인트, 아방가르드 룩',
-        fashionImg: 'assets/types/entp.jpg',
+        mood: 'Modern Casual',
+        examples: '네이비 재킷, 기본 티셔츠, 스트레이트 데님',
+        fashionImg: 'assets/types/entp-women-casual.jpg',
         color: '#7e22ce',
         swatch: '#6b21a8',
-        keywords: ['EXPERIMENTAL', 'NEON', 'ASYMMETRIC'],
-        desc: '위트있는 스트리트 포인트와 볼드한 비대칭 액세서리로 유일무이한 카리스마.',
+        keywords: ['MODERN', 'CLEAN', 'DAILY'],
+        desc: '기본 재킷과 데님에 편안한 실루엣을 더해 일상에서 자연스럽게 입는 모던 캐주얼.',
         recommendedItems: [
-            { name: 'ASYMMETRIC ZIP HOODIE', price: 89000, img: 'assets/products/zip-hoodie.jpg' },
+            { name: 'POPLIN BUTTON SHIRT', price: 59000, img: 'assets/products/shirt.jpg' },
             { name: 'CYBER MATRIX GLASSES', price: 35000, img: 'assets/products/glasses.jpg' }
         ],
         mixMatch: ['INFJ', 'ENFP', 'INTP']
@@ -79,14 +79,14 @@ const MBTI_MATRIX = {
         name: 'THE ADVOCATE',
         group: 'diplomats',
         mood: 'Quiet Mood',
-        examples: '뉴트럴 드레이프, 롱 로브, 세이지 니트',
-        fashionImg: 'assets/types/infj.jpg',
+        examples: '뉴트럴 카디건, 차분한 니트, 베이식 팬츠',
+        fashionImg: 'assets/types/infj-women-casual.jpg',
         color: '#4c0519',
         swatch: '#881337',
-        keywords: ['QUIET', 'NEUTRAL', 'DRAPED'],
-        desc: '서정적인 롱 드레이프 실루엣과 차분한 버건디 & 딥 플럼의 조화로운 감성.',
+        keywords: ['QUIET', 'NEUTRAL', 'SOFT_LAYER'],
+        desc: '차분한 컬러와 부드러운 니트, 편안한 기본 아이템을 자연스럽게 겹쳐 입는 조용한 무드.',
         recommendedItems: [
-            { name: 'DRAPED VELVET ROBE', price: 119000, img: 'assets/products/robe.jpg' },
+            { name: 'BEIGE KNIT CARDIGAN', price: 69000, img: 'assets/products/beige-cardigan.jpg' },
             { name: 'NEUTRAL CASHMERE SWEATER', price: 99000, img: 'assets/products/cashmere.jpg' }
         ],
         mixMatch: ['ENTP', 'INFP', 'ENFJ']
@@ -262,14 +262,14 @@ const MBTI_MATRIX = {
         name: 'THE ENTERTAINER',
         group: 'explorers',
         mood: 'Trend Pop',
-        examples: 'Y2K 아일렛 크롭, 파티 액세서리, 글램 룩',
-        fashionImg: 'assets/types/esfp.jpg',
+        examples: '부드러운 컬러 카디건, 오버셔츠, 기본 데님',
+        fashionImg: 'assets/types/esfp-women-casual.jpg',
         color: '#c026d3',
         swatch: '#a21caf',
-        keywords: ['Y2K_POP', 'GLAM', 'PARTY'],
-        desc: '화려한 글램 룩과 트렌디한 아일렛 키템으로 무대의 주인공이 되는 인스타 룩.',
+        keywords: ['COLOR', 'CASUAL', 'DAILY'],
+        desc: '부드러운 컬러 포인트와 베이식 데님, 편안한 스니커즈로 만드는 산뜻한 일상 스타일.',
         recommendedItems: [
-            { name: 'Y2K GLAM HALTER CROP', price: 45000, img: 'assets/products/halter.jpg' }
+            { name: 'POPLIN BUTTON SHIRT', price: 59000, img: 'assets/products/shirt.jpg' }
         ],
         mixMatch: ['ISTJ', 'ESTP', 'ENFP']
     }
@@ -558,7 +558,7 @@ function initLookbookTrack() {
     if (!track) return;
 
     const items = [
-        { mbti: 'ENTP', title: 'COBALT REBEL', img: 'assets/editorial-cobalt.jpg', desc: '코발트 재킷 & 실버 와이드 카고' },
+        { mbti: 'ENTP', title: 'NAVY DAILY', img: 'assets/types/entp-men-casual.jpg', desc: '네이비 재킷 & 스트레이트 데님' },
         { mbti: 'INTJ', title: 'DARK MINIMAL TECH', img: 'assets/lookbook_darktech.jpg', desc: '구조적 파워 블레이저 & 사이버 글래스' },
         { mbti: 'INFP', title: 'SOFT NOISE', img: 'assets/editorial-soft.jpg', desc: '아이보리 크로셰 & 파스텔 롱스커트' },
         { mbti: 'ENFP', title: 'SEOUL AFTER HOURS', img: 'assets/editorial-rooftop.jpg', desc: '서로 다른 취향이 만나는 서울의 오후' },

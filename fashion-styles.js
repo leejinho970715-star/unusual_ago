@@ -32,18 +32,18 @@ const FASHION_STYLES = {
   },
   "ENTP": {
     "women": {
-      "image": "assets/types/entp.jpg",
-      "description": "코발트 비대칭 레이어드와 네온 포인트, 메탈릭 슈즈의 실험적인 조합."
+      "image": "assets/types/entp-women-casual.jpg",
+      "description": "네이비 코튼 재킷과 화이트 티, 스트레이트 데님에 블랙 로퍼를 더한 깔끔한 데일리 룩."
     },
     "men": {
-      "image": "assets/types/entp-men.jpg",
-      "description": "코발트 비대칭 재킷과 라임 이너, 실버 카고로 리듬감을 준 아방가르드 스트리트."
+      "image": "assets/types/entp-men-casual.jpg",
+      "description": "네이비 캐주얼 재킷과 그레이 티, 스트레이트 데님에 화이트 스니커즈를 조합한 편안한 모던 캐주얼."
     }
   },
   "INFJ": {
     "women": {
-      "image": "assets/types/infj.jpg",
-      "description": "플럼 드레이프 로브와 세이지 니트의 차분하고 유연한 실루엣."
+      "image": "assets/types/infj-women-casual.jpg",
+      "description": "오트밀 카디건과 세이지 이너, 차콜 슬랙스에 브라운 로퍼를 더한 차분한 일상 스타일."
     },
     "men": {
       "image": "assets/types/infj-men.jpg",
@@ -116,8 +116,8 @@ const FASHION_STYLES = {
       "description": "핑크 트위드와 인디고 데님, 발레 플랫의 밝은 프렌치 캐주얼."
     },
     "men": {
-      "image": "assets/types/esfj-men.jpg",
-      "description": "로즈 트위드 재킷과 화이트 티, 인디고 스트레이트 데님으로 만든 산뜻한 프렌치 룩."
+      "image": "assets/types/esfj-men-casual.jpg",
+      "description": "라이트 베이지 블루종과 화이트 티, 네이비 치노와 화이트 스니커즈로 완성하는 단정한 데일리 룩."
     }
   },
   "ISTP": {
@@ -152,12 +152,12 @@ const FASHION_STYLES = {
   },
   "ESFP": {
     "women": {
-      "image": "assets/types/esfp.jpg",
-      "description": "퓨샤 퍼와 실버 홀터, 퍼플 플레어 팬츠의 화려한 Y2K 글램."
+      "image": "assets/types/esfp-women-casual.jpg",
+      "description": "차분한 코랄 카디건과 화이트 티, 블루 스트레이트 데님에 스니커즈를 더한 산뜻한 캐주얼."
     },
     "men": {
-      "image": "assets/types/esfp-men.jpg",
-      "description": "퓨샤 퍼 재킷과 실버 메시 이너, 퍼플 플레어 팬츠로 완성하는 무대 같은 일상."
+      "image": "assets/types/esfp-men-casual.jpg",
+      "description": "더스티 블루 오버셔츠와 화이트 티, 인디고 데님에 화이트 스니커즈를 더한 편안한 데일리 룩."
     }
   }
 };
