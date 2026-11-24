@@ -1,0 +1,26 @@
+/* Shared main/portfolio select appearance. Keep native keyboard and mobile pickers. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 54px;
+  padding: .8rem 2.5rem .8rem 1rem;
+  border: 2px solid #f5df32;
+  border-radius: 8px;
+  background-color: #0a0a0a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m3 6 5 5 5-5' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-position: right .85rem center;
+  background-repeat: no-repeat;
+  color: #fff;
+  color-scheme: dark;
+  font-family: var(--font-y2k, 'Chakra Petch'), 'Malgun Gothic', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  cursor: pointer;
+}
+select:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+select option { background: #0a0a0a; color: #fff; }
