@@ -19,4 +19,23 @@ Photorealistic wide 4:3 documentary fashion design studio team meeting. Six Sout
 
 Final file: assets/process/meeting.jpg.
 
+## Landscape replacements and pitch background (2026-11-24)
+
+Built-in image_gen editing regenerated the two portrait collages as edge-to-edge 4:3 five-panel compositions. Original source photographs remain intact at coat.jpg and jacket.jpg; About and pitch now use coat-landscape.jpg and jacket-landscape.jpg (1200×900). Garment identity, material and detail were used as preservation constraints. field.jpg was the layout reference. Pitch photos use their natural frame proportions; portraits use 2:3 and material collages use 4:3.
+
+### coat-landscape.jpg
+
+Use case: precise-object-edit. Asset: ABOUT US garment detail gallery. Input image 1 is the edit target charcoal wool long coat; image 2 is ONLY the desired landscape layout reference. Recompose image 1 as a LANDSCAPE 4:3 photographic detail collage, matching image 2's full-bleed five-panel arrangement. Left half has two stacked front/back garment photos on wooden hanger, each complete silhouette visible; right half has three stacked closeups of collar, cuff/pocket hardware, and fabric macro. Fill the whole 4:3 canvas edge-to-edge with photo panels, thin off-white dividers only. No blank sidebars, no outer mat, no wide empty margins. Preserve the EXACT garment identity, color, material and construction from image 1: charcoal textured wool belted long overcoat, wide notched lapels, cuff strap and single dark button, back waist belt. Preserve realistic pale studio backdrop, gentle sunlight and natural shadows. Redistribute the panels into the wider canvas, do not stretch or crop the original portrait collage. Photorealistic consistent product across panels; no people, text, logos or watermark. Output aspect ratio exactly 4:3, landscape.
+
+### jacket-landscape.jpg
+
+Use case: precise-object-edit. Asset: ABOUT US garment detail gallery. Input image 1 is the edit target cream zip jacket; image 2 is ONLY the desired landscape layout reference. Recompose image 1 as a LANDSCAPE 4:3 photographic detail collage, matching image 2's full-bleed five-panel arrangement. Left half has two stacked front/back garment photos on wooden hanger, each complete silhouette visible; right half has three stacked closeups of collar, cuff/pocket hardware, and fabric macro. Fill the whole 4:3 canvas edge-to-edge with photo panels, thin off-white dividers only. No blank sidebars, no outer mat, no wide empty margins. Preserve the EXACT garment identity, color, material and construction from image 1: ivory cream collared zip-front jacket, pointed collar, slanted welt pockets, single button cuffs, back yoke. Preserve realistic pale studio backdrop, gentle sunlight and natural shadows. Redistribute the panels into the wider canvas, do not stretch or crop the original portrait collage. Photorealistic consistent product across panels; no people, text, logos or watermark. Output aspect ratio exactly 4:3, landscape.
+
+### assets/pitch-question.jpg
+
+Use case: ads-marketing. Asset: full-bleed website pitch deck background for 'OUR QUESTION / Where is my own taste among trends?'. Create a photorealistic cinematic fashion editorial, WIDE LANDSCAPE 16:9. A Korean woman and Korean man, both in their twenties, exploring their own style in a contemporary Seoul fashion atelier: one studying two different unbranded outfits on a rail, the other thoughtfully examining a fabric swatch beside a mirror. Natural reflective candid moment, not posed. Outfits combine restrained dark tailoring and one subtle acid yellow Y2K accent. Place people and clothing rail mostly in RIGHT HALF; LEFT HALF should be dark softly lit charcoal wall with faint defocused fashion silhouettes, generous quiet space for overlaying white Korean headline, but absolutely NO text rendered. Depth from smoky glass/mirror reflections, warm low studio light, muted charcoal, silver and olive tones. Beautiful detailed garment textures, convincing anatomy and faces. Compose for full background cover on desktop and mobile; keep key figures center-right. Mood: questioning, personal discovery, editorial. No typography, logos, watermark or visible readable signage.
+
+Saved as 1672×941 JPEG. Full-slide background uses cover plus a dark contrast overlay.
+
+
 Trend direction references: https://www.musinsa.com/content/1547777281609468903 (suede racer); https://www.musinsa.com/content/1556839592642701468 (utility/field jackets); https://www.musinsa.com/content/1466324428764847985 (barrel denim). Product concepts are original and do not reproduce specific branded items.
