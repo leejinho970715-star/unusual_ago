@@ -56,6 +56,25 @@ assert.equal(deck.node('deck-next').disabled,true);assert.equal(deck.node('deck'
 deck.node('deck-play').listeners.click();assert.equal(deck.node('deck-play')['aria-pressed'],'true');
 deck.document.listeners.keydown({key:'Home',target:{tagName:'MAIN'},preventDefault(){}});
 assert.equal(deck.node('deck-play')['aria-pressed'],'false');assert.equal(deck.node('deck-status').textContent,'1 / 11');
+// One wheel gesture advances exactly one page, even with a long inertia tail.
+const deckWheel={deltaY:100,deltaX:0,deltaMode:0,preventDefault(){}};
+deck.document.listeners.wheel(deckWheel);
+assert.equal(deck.node('deck-status').textContent,'2 / 11');
+for(let i=0;i<12;i++){deck.advance(80);deck.document.listeners.wheel(deckWheel);}
+assert.equal(deck.node('deck-status').textContent,'2 / 11');
+deck.advance(250);deck.document.listeners.wheel(deckWheel);
+assert.equal(deck.node('deck-status').textContent,'3 / 11');
+deck.advance(700);deck.document.listeners.wheel({...deckWheel,deltaY:-100});
+assert.equal(deck.node('deck-status').textContent,'2 / 11');
+deck.advance(700);let zoomPrevented=false;
+deck.document.listeners.wheel({...deckWheel,ctrlKey:true,preventDefault(){zoomPrevented=true;}});
+assert.equal(zoomPrevented,false);assert.equal(deck.node('deck-status').textContent,'2 / 11');
+deck.document.listeners.keydown({key:'End',target:{tagName:'MAIN'},preventDefault(){}});
+deck.advance(700);deck.document.listeners.wheel(deckWheel);
+assert.equal(deck.node('deck-status').textContent,'11 / 11');
+deck.document.listeners.keydown({key:'Home',target:{tagName:'MAIN'},preventDefault(){}});
+deck.advance(700);deck.document.listeners.wheel({...deckWheel,deltaY:-100});
+assert.equal(deck.node('deck-status').textContent,'1 / 11');
 assert.equal((fs.readFileSync('about.html','utf8').match(/class="process-slide"/g)||[]).length,10);
 assert.equal((fs.readFileSync('pitch.html','utf8').match(/class="slide[ "]/g)||[]).length,11);
 console.log('PASS: About/deck assets, 10 animated gallery cards, pagination, wheel lock, swipe/cancel, playback/pause, 11 slides, keyboard navigation and boundaries.');

@@ -10,6 +10,27 @@
   function manual(value){setPlaying(false);go(value);}
   prev.addEventListener('click',()=>manual(index-1));next.addEventListener('click',()=>manual(index+1));play.addEventListener('click',()=>setPlaying(!playing));
   deck.addEventListener('pointerdown',()=>setPlaying(false),{passive:true});
+  let wheelTime=-Infinity,wheelAmount=0,wheelConsumed=false,wheelLockedUntil=0;
+  document.addEventListener('wheel',event=>{
+    // Leave browser zoom/pinch gestures alone. Normalize both mouse wheels
+    // and trackpad axes, then consume the remainder of a single gesture.
+    if(event.ctrlKey||event.metaKey)return;
+    const delta=Math.abs(event.deltaY)>=Math.abs(event.deltaX)?event.deltaY:event.deltaX;
+    if(!delta)return;
+    event.preventDefault();
+    const now=performance.now();
+    if(now-wheelTime>180){wheelAmount=0;wheelConsumed=false;}
+    wheelTime=now;
+    if(now<wheelLockedUntil){wheelConsumed=true;return;}
+    if(wheelConsumed)return;
+    const pixels=delta*(event.deltaMode===1?16:event.deltaMode===2?deck.clientHeight:1);
+    if(Math.sign(pixels)!==Math.sign(wheelAmount))wheelAmount=0;
+    wheelAmount+=pixels;
+    if(Math.abs(wheelAmount)<20)return;
+    wheelConsumed=true;
+    wheelLockedUntil=now+650;
+    manual(index+Math.sign(wheelAmount));
+  },{passive:false});
   document.addEventListener('keydown',event=>{
     if(event.altKey||event.ctrlKey||event.metaKey||['INPUT','TEXTAREA','SELECT'].includes(event.target.tagName))return;
     const target={ArrowRight:index+1,ArrowLeft:index-1,PageDown:index+1,PageUp:index-1,Home:0,End:slides.length-1};
