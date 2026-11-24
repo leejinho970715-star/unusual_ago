@@ -20,6 +20,7 @@
   }
   new ResizeObserver(schedule).observe(deck);
   deck.querySelectorAll('img').forEach(img => img.addEventListener('load', schedule));
+  deck.addEventListener('pitchmediachange', schedule);
   document.fonts?.ready.then(schedule);
   window.addEventListener('pageshow', schedule);
   fit();
