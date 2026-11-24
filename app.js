@@ -560,7 +560,7 @@ function initLookbookTrack() {
     const items = [
         { mbti: 'ENTP', title: 'COBALT REBEL', img: 'assets/editorial-cobalt.jpg', desc: '코발트 재킷 & 실버 와이드 카고' },
         { mbti: 'INTJ', title: 'DARK MINIMAL TECH', img: 'assets/lookbook_darktech.jpg', desc: '구조적 파워 블레이저 & 사이버 글래스' },
-        { mbti: 'INFP', title: 'SOFT NOISE', img: 'assets/editorial-soft.jpg', desc: '핑크 니트 & 버건디 와이드 팬츠' },
+        { mbti: 'INFP', title: 'SOFT NOISE', img: 'assets/editorial-soft.jpg', desc: '아이보리 크로셰 & 파스텔 롱스커트' },
         { mbti: 'ENFP', title: 'SEOUL AFTER HOURS', img: 'assets/editorial-rooftop.jpg', desc: '서로 다른 취향이 만나는 서울의 오후' },
         { mbti: 'ISTP', title: 'TACTICAL CARGO UTILITY', img: 'assets/editorial-orange.jpg', desc: '유틸리티 베스트 & 청키 바머' }
     ];
