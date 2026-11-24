@@ -8,6 +8,8 @@ em,i{font-style:normal}
 em,i{font-style:normal}.deck-nav>a:last-child{color:#000}.deck-controls>a{font-weight:700}@media(max-width:700px){.deck-controls>a{font-size:12px;padding:8px 10px}.deck-controls{gap:8px!important}.deck-controls button{padding:8px}.deck-controls #deck-status{font-size:12px}}
 
 /* Let each photo define its frame instead of fitting it into a fixed height. */
+h1,h2{font-size:clamp(28px,calc(5.5vw - 20px),66px)}
+h1{font-size:clamp(32px,calc(7vw - 20px),90px)}
 .slide>img,.duo img,.four-cards img,.detail-images img{display:block;width:100%;height:auto;max-height:none;object-fit:cover;background:transparent;align-self:center}
 .four-cards img,.duo img{aspect-ratio:2/3}
 .detail-images{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
