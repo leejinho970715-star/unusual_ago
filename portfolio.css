@@ -37,3 +37,7 @@
  .yellow-link,#reset-filters,.group-filters button{transition:none;}
  .yellow-link:hover,#reset-filters:hover,.group-filters button[aria-pressed=true]:hover{transform:none;}
 }
+#archive-controls{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}
+.style-label{color:var(--yellow);font-size:14px;font-weight:700;margin-bottom:8px}
+.style-description{font-size:16px;line-height:1.8;color:#e0e3d6;border-bottom:1px solid #ffffff25;padding-bottom:20px;margin-bottom:20px}
+@media(max-width:600px){#archive-controls{grid-template-columns:minmax(0,1fr)}}

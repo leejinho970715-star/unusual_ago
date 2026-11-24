@@ -341,6 +341,8 @@ const PRODUCTS_CATALOG = [
 
 // App State
 let currentQuizMbti = 'INFJ';
+let currentFashionStyle = 'women';
+function fashionFor(code) { return FASHION_STYLES[code][currentFashionStyle]; }
 let quizTraits = [1, 0, 0, 1];
 function readSavedCart() {
     try {
@@ -357,6 +359,14 @@ let cart = readSavedCart();
 document.addEventListener('DOMContentLoaded', () => {
 
     initTypesGrid();
+    document.querySelectorAll('[data-fashion-style]').forEach(button => button.addEventListener('click', () => {
+        currentFashionStyle = button.dataset.fashionStyle;
+        document.querySelectorAll('[data-fashion-style]').forEach(item => item.setAttribute('aria-pressed', String(item.dataset.fashionStyle === currentFashionStyle)));
+        updateQuizResult();
+        const group = document.querySelector('.filter-btn.active')?.dataset.group || 'all';
+        renderTypeCards(Object.values(MBTI_MATRIX).filter(type => group === 'all' || type.group === group));
+    }));
+    updateQuizResult();
     initTypeMatchSelectors();
     initLookbookTrack();
     renderProducts(PRODUCTS_CATALOG);
@@ -377,15 +387,18 @@ function toggleQuizTrait(index) {
     const p_j = quizTraits[3] === 0 ? 'P' : 'J';
 
     currentQuizMbti = `${e_i}${n_s}${f_t}${p_j}`;
-    
+    updateQuizResult();
+}
+
+function updateQuizResult() {
     const data = MBTI_MATRIX[currentQuizMbti];
     if (!data) return;
 
     document.getElementById('quiz-result-code').innerText = data.code;
     document.getElementById('quiz-result-title').innerText = `${data.name} (${data.mood})`;
-    document.getElementById('quiz-result-img').src = data.fashionImg;
-    document.getElementById('quiz-result-img').alt = `${data.code} ${data.mood} 전신 화보`;
-    document.getElementById('quiz-result-desc').innerText = data.desc;
+    document.getElementById('quiz-result-img').src = fashionFor(data.code).image;
+    document.getElementById('quiz-result-img').alt = `${data.code} ${currentFashionStyle === 'women' ? '여성' : '남성'} 스타일 전신 화보`;
+    document.getElementById('quiz-result-desc').innerText = fashionFor(data.code).description;
     document.getElementById('quiz-explore-btn').innerText = `Explore ${data.code} Style Archive →`;
 }
 
@@ -418,11 +431,11 @@ function renderTypeCards(types) {
         <div class="type-card-adv" role="button" tabindex="0" aria-label="${type.code} 스타일 아카이브 열기" onclick="openTypeArchive('${type.code}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click();}">
             <div class="type-card-label"><span>${type.code}</span><span class="type-color-dot" style="background:${type.swatch}" aria-hidden="true"></span></div>
             <div class="type-card-media">
-                <img loading="lazy" decoding="async" src="${type.fashionImg}" width="1024" height="1536" alt="${type.code} ${type.mood} — ${type.examples} 전신 화보" class="type-fashion-img">
+                <img loading="lazy" decoding="async" src="${fashionFor(type.code).image}" width="768" height="1152" alt="${type.code} ${currentFashionStyle === 'women' ? '여성' : '남성'} 스타일 전신 화보" class="type-fashion-img">
             </div>
             <div class="type-card-info">
                 <div class="type-mood-title">${type.name} (${type.mood})</div>
-                <p class="type-desc-short">${type.desc}</p>
+                <p class="type-desc-short">${fashionFor(type.code).description}</p>
                 <div class="type-keywords-wrap">
                     ${type.keywords.map(k => `<span class="kw-pill">#${k}</span>`).join('')}
                 </div>
@@ -432,6 +445,12 @@ function renderTypeCards(types) {
 }
 
 // Open MBTI Style Archive Modal WITH FASHION IMAGE & PRODUCT IMAGES
+function setArchiveStyle(code, style) {
+    const button = document.querySelector(`[data-fashion-style="${style}"]`);
+    button.click();
+    openTypeArchive(code);
+    document.querySelector(`#archive-modal-body .fashion-style-tabs button[aria-pressed="true"]`).focus();
+}
 function openTypeArchive(code) {
     const data = MBTI_MATRIX[code] || MBTI_MATRIX['INTJ'];
 
@@ -439,13 +458,17 @@ function openTypeArchive(code) {
     
     const body = document.getElementById('archive-modal-body');
     body.innerHTML = `
+        <div class="fashion-style-tabs" role="group" aria-label="${data.code} 아카이브 스타일 선택">
+            <button type="button" aria-pressed="${currentFashionStyle === 'women'}" onclick="setArchiveStyle('${data.code}','women')">여성 스타일</button>
+            <button type="button" aria-pressed="${currentFashionStyle === 'men'}" onclick="setArchiveStyle('${data.code}','men')">남성 스타일</button>
+        </div>
         <div class="modal-fashion-layout">
             <div class="modal-portrait-frame">
-                <img loading="lazy" decoding="async" src="${data.fashionImg}" width="768" height="1152" alt="${data.code} ${data.mood} 전신 화보" class="archive-fashion-img">
+                <img loading="lazy" decoding="async" src="${fashionFor(data.code).image}" width="768" height="1152" alt="${data.code} ${currentFashionStyle === 'women' ? '여성' : '남성'} 스타일 전신 화보" class="archive-fashion-img">
             </div>
             <div>
                 <h3 style="font-family:var(--font-display); font-size:2.4rem; color:var(--adv-orange); line-height:1.1;">${data.mood}</h3>
-                <p style="color:var(--text-secondary); font-size:1.05rem; margin-top:0.6rem;">${data.desc}</p>
+                <p style="color:var(--text-secondary); font-size:1.05rem; margin-top:0.6rem;">${fashionFor(data.code).description}</p>
                 <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
                     ${data.keywords.map(k => `<span class="kw-pill">#${k}</span>`).join('')}
                 </div>

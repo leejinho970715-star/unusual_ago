@@ -143,3 +143,8 @@
 @media (max-width: 600px) {
   .modal-fashion-layout { grid-template-columns: minmax(0, 1fr); }
 }
+.fashion-style-tabs{display:flex;flex-wrap:wrap;gap:14px;margin:20px 0}
+.fashion-style-tabs button{font:700 16px var(--font-y2k);padding:14px 24px;min-height:48px;border:1px solid #ffffff45;background:#171813;color:#fff;cursor:pointer;border-radius:0}
+.fashion-style-tabs button[aria-pressed=true]{background:var(--acid);color:#000;box-shadow:4px 4px 0 #fff;border-color:var(--acid)}
+.fashion-style-tabs button:focus-visible{outline:2px solid var(--acid);outline-offset:6px}
+.fashion-style-note{color:#b9bcb0;font-size:14px;line-height:1.7;margin:20px 0 28px}

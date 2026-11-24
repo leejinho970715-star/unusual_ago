@@ -19,6 +19,7 @@ for (const file of refs) assert(fs.existsSync(file), `Missing file ${file}`);
 const elements = new Map();
 const element = id => { if (!elements.has(id)) elements.set(id, { innerText:'',src:'',classList:{toggle(){}} }); return elements.get(id); };
 const context = vm.createContext({ document:{addEventListener(){},getElementById:element}, localStorage:{getItem(){return '{bad persisted data';}} });
+vm.runInContext(fs.readFileSync('fashion-styles.js', 'utf8'), context);
 vm.runInContext(app, context);
 assert.equal(vm.runInContext('cart.length', context), 0, 'Malformed storage must not stop the app');
 assert.equal(vm.runInContext('Object.keys(MBTI_MATRIX).length', context), 16);
@@ -37,6 +38,20 @@ for (let bits=0; bits<16; bits++) {
   results.add(expected);
 }
 assert.equal(results.size,16);
+const styledPortraits = new Set();
+for (const style of ['women', 'men']) {
+  for (const code of results) {
+    vm.runInContext(`currentFashionStyle=${JSON.stringify(style)}; currentQuizMbti=${JSON.stringify(code)}; updateQuizResult(); renderTypeCards([MBTI_MATRIX[currentQuizMbti]]);`,context);
+    const look = vm.runInContext(`FASHION_STYLES[${JSON.stringify(code)}][${JSON.stringify(style)}]`,context);
+    assert(fs.existsSync(look.image));
+    assert.equal(element('quiz-result-img').src,look.image);
+    assert.equal(element('quiz-result-desc').innerText,look.description);
+    assert(element('types-grid').innerHTML.includes(look.image));
+    assert(element('types-grid').innerHTML.includes(look.description));
+    styledPortraits.add(look.image);
+  }
+}
+assert.equal(styledPortraits.size,32, 'All 16 MBTI codes need distinct male and female portraits');
 // Verify the actual button markup and filtering stay in sync despite display labels.
 const shopTabs = [...html.matchAll(/<button class="shop-tab[^"]*" data-category="([^"]+)"[^>]*>([^<]+)<\/button>/g)].map(([, category, label]) => ({
   dataset: { category }, innerText: label, selected: false,

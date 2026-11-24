@@ -119,6 +119,11 @@
                 <p class="adv-section-desc">4가지 스위치로 완성되는 당신만의 unusual ago 시그니처 핏 큐레이션</p>
             </div>
 
+            <div class="fashion-style-tabs" role="group" aria-label="패션 스타일 선택">
+                <button type="button" data-fashion-style="women" aria-pressed="true">여성 스타일</button>
+                <button type="button" data-fashion-style="men" aria-pressed="false">남성 스타일</button>
+            </div>
+            <p class="fashion-style-note">원하는 스타일을 선택하면 테스트 결과와 컬렉션의 화보·코디 특징이 함께 바뀝니다.</p>
             <div class="quiz-box-adv">
                 <div class="quiz-sliders">
                     <div class="quiz-row">
@@ -177,6 +182,10 @@
                 <p class="adv-section-desc">16가지 MBTI 성향별 착장 패션 예시 이미지와 스타일 큐레이션</p>
             </div>
 
+            <div class="fashion-style-tabs" role="group" aria-label="컬렉션 패션 스타일 선택">
+                <button type="button" data-fashion-style="women" aria-pressed="true">여성 스타일</button>
+                <button type="button" data-fashion-style="men" aria-pressed="false">남성 스타일</button>
+            </div>
             <div class="group-filter-bar">
                 <button class="filter-btn active" data-group="all">ALL TYPES (16)</button>
                 <button class="filter-btn" data-group="analysts">ANALYSTS (NT)</button>
@@ -403,6 +412,7 @@
     </footer>
 
     <!-- App Logic -->
+    <script src="fashion-styles.js"></script>
     <script src="app.js"></script>
     <script src="motion.js"></script>
     <script src="assets/vendor/gsap.min.js"></script>

@@ -17,6 +17,7 @@
   <link rel="icon" href="assets/favicon-32.png">
   <link rel="stylesheet" href="portfolio.css">
   <script src="portfolio-data.js" defer></script>
+  <script src="fashion-styles.js" defer></script>
   <script src="portfolio.js" defer></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
     <section id="archive" class="archive-section">
       <div class="archive-heading"><div><p class="eyebrow">THE PERSONALITY FILES</p><h2>FIND YOUR<br>OWN NUANCE.</h2></div><p>직관적인 이름과 깊이 있는 이야기로<br>나와 닮은 면을 찾아보세요.</p></div>
       <form id="archive-controls" role="search">
+        <label for="fashion-style">패션 스타일<select id="fashion-style"><option value="women">여성 스타일</option><option value="men">남성 스타일</option></select></label>
         <label for="type-search">성향 검색<input id="type-search" type="search" placeholder="INFJ, 예술가, 자유로운…" autocomplete="off"></label>
         <label for="type-select">MBTI<select id="type-select"><option value="ALL">모든 MBTI</option></select></label>
       </form>
