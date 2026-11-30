@@ -1,0 +1,31 @@
+[data-white-paper]{cursor:pointer}
+.studio-nav nav button[data-white-paper],.p-nav nav button[data-white-paper],.mobile-menu button[data-white-paper]{font:inherit;color:inherit;letter-spacing:inherit;text-align:left;background:none;border:0;padding:0;border-radius:0}
+.wp-modal{box-sizing:border-box;width:min(1120px,calc(100% - 40px));max-width:none;height:min(90dvh,1000px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #f5df3290;border-radius:12px;background:#eeeade;color:#22251e;box-shadow:0 28px 120px #0008;overflow:hidden;font:16px/1.85 'Outfit','Malgun Gothic',sans-serif}
+.wp-modal[open]{display:flex;flex-direction:column}
+.wp-modal::backdrop{background:#080a08cc;backdrop-filter:blur(8px)}
+.wp-modal *{box-sizing:border-box;min-width:0}
+.wp-header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 36px;background:#20211d;color:#f5df32;border-bottom:1px solid #f5df3230}
+.wp-header span{font:700 11px 'Chakra Petch',sans-serif;letter-spacing:.12em}
+.wp-header h2{font:800 clamp(23px,3vw,34px)/1.2 'Outfit',sans-serif;letter-spacing:-.025em;margin:5px 0 0;color:#fff}
+.wp-close{flex:none;background:#f5df32;color:#111;border:0;border-radius:0;box-shadow:3px 3px 0 #fff;font:700 14px 'Malgun Gothic',sans-serif;min-height:42px;padding:10px 16px;cursor:pointer}
+.wp-meta{flex:none;display:flex;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;padding:12px 36px;background:#e2dece;color:#515648;font:700 11px/1.5 'Chakra Petch','Malgun Gothic',sans-serif;border-bottom:1px solid #23251d20}
+.wp-reader{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:40px 48px 64px;scrollbar-width:thin;scrollbar-color:#82846d #e7e3d5;cursor:zoom-out}
+.wp-reader:focus-visible{outline:2px solid #a8991d;outline-offset:-4px}
+.wp-document{max-width:920px;margin:auto;overflow-wrap:anywhere}
+.wp-document h1{font:800 clamp(26px,3vw,40px)/1.4 'Outfit','Malgun Gothic',sans-serif;letter-spacing:-.04em;margin:0 0 24px;color:#20211d;word-break:keep-all}
+.wp-document h2{font:800 clamp(22px,2.5vw,29px)/1.5 'Outfit','Malgun Gothic',sans-serif;margin:52px 0 22px;padding-top:20px;border-top:2px solid #aaa03d;color:#24271e;letter-spacing:-.025em;word-break:keep-all}
+.wp-document h3{font-size:19px;line-height:1.5;color:#353b2d;margin:32px 0 14px}
+.wp-document p{font-size:16px;line-height:1.9;color:#414638;margin:16px 0}
+.wp-document strong{font-weight:800;color:#20251a}
+.wp-document blockquote{margin:24px 0;padding:18px 22px;border-left:4px solid #c0ad18;background:#e0dbc3;color:#4b503e;font-size:14px;line-height:1.8}
+.wp-document ul,.wp-document ol{padding-left:24px;margin:16px 0;color:#414638}
+.wp-document li{margin:10px 0}
+.wp-document code{font:13px monospace;background:#d9d5c6;padding:2px 5px;border-radius:3px}
+.wp-table{width:100%;margin:24px 0;border:1px solid #bbb8a4;border-radius:6px;overflow:hidden}
+.wp-table table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:1.75}
+.wp-table th{background:#30352a;color:#faf9ed;text-align:left;font-weight:700;padding:14px}
+.wp-table td{padding:14px;vertical-align:top;color:#414638;border-top:1px solid #c6c2af}
+.wp-table tr:nth-child(even) td{background:#e5e0d0}
+.wp-close:focus-visible,[data-white-paper]:focus-visible{outline:2px solid #f5df32;outline-offset:5px}
+@media(max-width:1250px){.studio-nav .nav-edition{display:none}}
+@media(max-width:600px){.wp-modal{width:calc(100% - 20px);height:94dvh;max-height:calc(100dvh - 16px);border-radius:8px}.wp-header{padding:16px 18px}.wp-header span{font-size:8px}.wp-meta{padding:10px 18px;font-size:9px}.wp-reader{padding:26px 20px 40px}.wp-document p,.wp-document li{font-size:14px;line-height:1.85}.wp-document h2{margin-top:34px}.wp-document h3{font-size:17px}.wp-document blockquote{font-size:12px;padding:14px}.wp-table table{font-size:11px;line-height:1.6}.wp-table th,.wp-table td{padding:9px 6px}.wp-close{font-size:12px;padding:8px 12px}.p-nav nav{gap:10px;font-size:11px}.p-nav img{width:110px}}
