@@ -28,4 +28,5 @@
 .wp-table tr:nth-child(even) td{background:#e5e0d0}
 .wp-close:focus-visible,[data-white-paper]:focus-visible{outline:2px solid #f5df32;outline-offset:5px}
 @media(max-width:1250px){.studio-nav .nav-edition{display:none}}
+@media(max-width:900px){.studio-nav nav button[data-white-paper]{display:none}.mobile-menu button[data-white-paper]{padding:12px 0;border-bottom:1px solid #ffffff20;font-weight:700}}
 @media(max-width:600px){.wp-modal{width:calc(100% - 20px);height:94dvh;max-height:calc(100dvh - 16px);border-radius:8px}.wp-header{padding:16px 18px}.wp-header span{font-size:8px}.wp-meta{padding:10px 18px;font-size:9px}.wp-reader{padding:26px 20px 40px}.wp-document p,.wp-document li{font-size:14px;line-height:1.85}.wp-document h2{margin-top:34px}.wp-document h3{font-size:17px}.wp-document blockquote{font-size:12px;padding:14px}.wp-table table{font-size:11px;line-height:1.6}.wp-table th,.wp-table td{padding:9px 6px}.wp-close{font-size:12px;padding:8px 12px}.p-nav nav{gap:10px;font-size:11px}.p-nav img{width:110px}}
