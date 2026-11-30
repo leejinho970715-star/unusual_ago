@@ -1,5 +1,8 @@
 [data-white-paper]{cursor:pointer}
-.studio-nav nav button[data-white-paper],.p-nav nav button[data-white-paper],.mobile-menu button[data-white-paper]{font:inherit;color:inherit;letter-spacing:inherit;text-align:left;background:none;border:0;padding:0;border-radius:0}
+.studio-nav nav button[data-white-paper],.p-nav nav button[data-white-paper],.mobile-menu button[data-white-paper]{color:inherit;letter-spacing:inherit;text-align:left;background:none;border:0;padding:0;border-radius:0}
+.studio-nav nav button[data-white-paper]{font:700 13px var(--font-y2k)}
+.p-nav nav button[data-white-paper]{font:inherit}
+.mobile-menu button[data-white-paper]{font:inherit}
 .wp-modal{box-sizing:border-box;width:min(1120px,calc(100% - 40px));max-width:none;height:min(90dvh,1000px);max-height:calc(100dvh - 32px);margin:auto;padding:0;border:1px solid #f5df3290;border-radius:12px;background:#eeeade;color:#22251e;box-shadow:0 28px 120px #0008;overflow:hidden;font:16px/1.85 'Outfit','Malgun Gothic',sans-serif}
 .wp-modal[open]{display:flex;flex-direction:column}
 .wp-modal::backdrop{background:#080a08cc;backdrop-filter:blur(8px)}
