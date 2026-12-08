@@ -1,0 +1,4 @@
+footer .footer-pitch-link{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:12px 20px;margin:8px 4px 4px 0;background:#f5df32;color:#151610;font:700 14px 'Chakra Petch','Malgun Gothic',sans-serif;text-decoration:none;border:0;border-radius:0;box-shadow:4px 4px 0 #fff;white-space:nowrap}
+footer .footer-pitch-link:hover{background:#fff391}
+footer .footer-pitch-link:focus-visible{outline:2px solid #f5df32;outline-offset:7px}
+@media(max-width:600px){footer .footer-pitch-link{margin-top:20px;white-space:normal;text-align:center;max-width:100%}}
