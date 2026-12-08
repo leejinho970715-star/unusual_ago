@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     sections.forEach(section => {
       section.dataset.scrollMotion = 'gsap';
-      reveal(section.querySelectorAll('.section-title-wrap'), { y: distance * .65 });
+      reveal(section.querySelectorAll('.section-title-wrap'), { y: distance * .65, opacity: 1 });
       const meter = document.createElement('div');
       meter.className = 'section-scroll-meter';
       meter.setAttribute('aria-hidden', 'true');

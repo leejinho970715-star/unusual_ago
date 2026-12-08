@@ -1,11 +1,10 @@
 .title-word{display:inline-block;white-space:nowrap}
 .title-letter{display:inline-block}
-.is-typing .title-letter{animation:title-pop .7s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--letter-delay)}
-@keyframes title-pop{
-  0%{opacity:0;transform:translateY(.55em) scale(.82) rotate(-3deg)}
-  42%{opacity:1;transform:translateY(-.13em) scale(1.04) rotate(1deg)}
-  68%{opacity:1;transform:translateY(.045em) scale(.99) rotate(0)}
-  86%{transform:translateY(-.025em) scale(1)}
-  100%{opacity:1;transform:translateY(0) scale(1) rotate(0)}
+.typing-ready:not(.is-typing) .title-letter{opacity:0}
+.is-typing .title-letter{animation:title-type .24s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--letter-delay)}
+@keyframes title-type{
+  0%{opacity:0;transform:translateY(.16em)}
+  1%{opacity:1}
+  100%{opacity:1;transform:translateY(0)}
 }
-@media(prefers-reduced-motion:reduce){.is-typing .title-letter{animation:none}}
+@media(prefers-reduced-motion:reduce){.typing-ready .title-letter{animation:none!important;opacity:1!important;transform:none!important}}
