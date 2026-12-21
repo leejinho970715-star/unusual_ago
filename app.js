@@ -467,6 +467,7 @@ function openTypeArchive(code) {
                 <img loading="lazy" decoding="async" src="${fashionFor(data.code).image}" width="768" height="1152" alt="${data.code} ${currentFashionStyle === 'women' ? '여성' : '남성'} 스타일 전신 화보" class="archive-fashion-img">
             </div>
             <div>
+                <style-cat data-type="${data.code}"></style-cat>
                 <h3 style="font-family:var(--font-display); font-size:2.4rem; color:var(--adv-orange); line-height:1.1;">${data.mood}</h3>
                 <p style="color:var(--text-secondary); font-size:1.05rem; margin-top:0.6rem;">${fashionFor(data.code).description}</p>
                 <div style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">

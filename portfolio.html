@@ -24,6 +24,7 @@
   <script src="portfolio.js" defer></script>
 <link rel="stylesheet" href="white-paper.css"><script src="white-paper.js" defer></script>
 <link rel="stylesheet" href="footer-links.css">
+<link rel="stylesheet" href="style-cat.css"><script src="style-cat.js" defer></script>
 </head>
 <body>
   <a href="#archive" class="skip">아카이브로 건너뛰기</a>
@@ -32,6 +33,7 @@
     <section class="p-hero">
       <div class="edition">UNUSUAL AGO / PERSONALITY PORTFOLIO</div>
       <h1 data-typing-title>ONE TYPE.<br><em>MANY SIDES.</em></h1>
+      <style-cat preview></style-cat>
       <div class="hero-bottom"><p>네 글자로 다 담을 수 없는 너.<br>같은 성향 안에서도, 우리는 저마다 다르게 빛나니까.</p><a class="yellow-link" href="#archive">나의 다른 면 발견하기</a></div>
       <img class="campaign" src="assets/portfolio-campaign.jpg" width="1440" height="960" alt="서로 다른 개성을 표현한 네 모델의 Y2K 패션 캠페인">
       <div class="stat-line"><span>16 PERSONALITIES</span><span>64 INDIVIDUAL STORIES</span><span>ZERO RULES.</span></div>
@@ -45,6 +47,7 @@
       </form>
       <div class="group-filters" role="group" aria-label="성향 그룹"><button data-group="ALL" aria-pressed="true">ALL TYPES</button><button data-group="NF" aria-pressed="false">외교관형 NF</button><button data-group="NT" aria-pressed="false">분석가형 NT</button><button data-group="SJ" aria-pressed="false">관리자형 SJ</button><button data-group="SP" aria-pressed="false">탐험가형 SP</button></div>
       <p id="result-count" role="status" aria-live="polite"></p>
+      <style-cat id="filter-cat" hidden></style-cat>
       <div id="portfolio-grid" class="portfolio-grid"></div>
       <div id="empty-state" hidden><h3>아직 닮은 이야기를 찾지 못했어요.</h3><p>다른 단어를 입력하거나 필터를 초기화해 보세요.</p><button id="reset-filters">모든 성향 보기</button></div>
       <noscript>성향 탐색에는 JavaScript가 필요합니다. 브라우저에서 활성화해 주세요.</noscript>
