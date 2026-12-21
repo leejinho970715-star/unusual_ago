@@ -34,6 +34,8 @@ style-cat svg {
   padding:9px 14px;
   margin:0 5px 6px 8px;
   box-shadow:3px 4px #f5df32;
+  min-width:0;
+  overflow-wrap:anywhere;
   word-break:keep-all;
 }
 .cat-talk::before {
@@ -48,7 +50,7 @@ style-cat svg {
   border-width:0 0 2px 2px;
   transform:rotate(45deg);
 }
-.cat-talk strong {display:flex;align-items:center;justify-content:space-between;gap:8px;font:900 15px/1.4 monospace}
+.cat-talk strong {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font:900 15px/1.4 monospace}
 .cat-talk small {font:700 10px system-ui;color:#59575f}
 style-cat button:hover .cat-talk {background:#ffe763;box-shadow:3px 4px white}
 .hero-heading style-cat {margin:clamp(6px,2vh,22px) auto 0;position:relative;max-width:92%}
@@ -61,18 +63,12 @@ style-cat button:hover .cat-talk {background:#ffe763;box-shadow:3px 4px white}
   .cat-talk strong{font-size:13px}
   .hero-heading style-cat svg{width:64px}
 }
-@media(max-height:540px) and (orientation:landscape){
-  .hero-heading style-cat{position:absolute;bottom:0;left:2%;width:26%}
-  .hero-heading style-cat svg{width:48px}
-  .hero-heading .cat-talk{min-width:0;font-size:10px}
-  .hero-heading .cat-talk small{display:none}
-}
 @media(prefers-reduced-motion:no-preference){
-  style-cat svg,.cat-talk{animation:cat-pop .46s cubic-bezier(.2,1.6,.35,1) both}
+  style-cat svg,.cat-talk{animation:cat-pop .46s cubic-bezier(.2,1.25,.35,1) both}
   .cat-talk{animation-delay:.09s;transform-origin:left bottom}
   .cat-float{animation:cat-hover 2.8s ease-in-out infinite}
   .cat-blink{transform-box:fill-box;transform-origin:center;animation:cat-blink 4s infinite}
-  @keyframes cat-pop{from{opacity:0;transform:translateY(8px) scale(.65) rotate(-9deg)}}
+  @keyframes cat-pop{from{opacity:0;transform:translateY(8px) scale(.65) rotate(-4deg)}}
   @keyframes cat-hover{50%{transform:translateY(-4px)}}
   @keyframes cat-blink{0%,42%,46%,100%{transform:scaleY(1)}44%{transform:scaleY(.05)}}
 }
@@ -81,4 +77,63 @@ style-cat button:hover .cat-talk {background:#ffe763;box-shadow:3px 4px white}
   .hero-heading style-cat{margin-top:6px}
   .hero-heading style-cat svg{width:70px}
   .hero-heading p,.hero-discover{margin-top:12px}
+}
+
+/* Keep the hero's central lane clear until the mood board takes over. */
+@media(max-width:1200px){
+  .round-stamp{display:none}
+  .collage-scene .card-four{left:4%;width:20%}
+}
+@media(max-width:720px){
+  .hero-heading:not([inert]) ~ :is(.card-three,.card-four){visibility:hidden}
+  .collage-scene .card-four{width:32%}
+  .hero-heading{top:34%}
+  .hero-heading p{margin-top:16px}
+  .hero-discover{margin-top:12px}
+  .hero-heading style-cat{margin-top:12px}
+}
+@media(max-height:700px) and (max-width:900px){
+  .hero-heading h1{font-size:min(14vw,15svh)}
+  .hero-heading p,.hero-discover,.hero-heading style-cat{margin-top:9px}
+  .hero-heading style-cat svg{width:58px}
+  .hero-heading .eyebrow{margin-bottom:10px}
+}
+@media(max-height:540px){
+  .story-stage{min-height:0}
+  .story-meta,.story-bottom,.hero-heading .eyebrow{display:none}
+  .hero-heading:not([inert]) ~ :is(.collage-card,.paper-note,.scribble){visibility:hidden}
+  .hero-heading{
+    top:80px;bottom:12px;display:grid;align-content:center;
+    grid-template-columns:1fr 1fr;align-items:center;padding-inline:4%;
+  }
+  .hero-heading h1{grid-row:1/4;font-size:min(10vw,18svh)}
+  .hero-heading p,.hero-discover,.hero-heading style-cat{grid-column:2;margin:6px auto;justify-self:center}
+  .hero-heading style-cat svg{width:48px}
+  .hero-heading .cat-talk{min-width:0}
+  .hero-heading .cat-talk small{display:none}
+  .hero-heading .hero-discover{gap:6px;font-size:9px}
+  .contact-sticker{display:none}
+}
+@media(max-height:540px) and (max-width:480px){
+  .hero-heading{display:flex;flex-direction:column;justify-content:center}
+  .hero-heading h1{font-size:min(12vw,12svh)}
+}
+@media(max-width:720px){
+  body:has(#archive-modal:not(.hidden)) .contact-sticker{visibility:hidden}
+}
+.hero-heading:not([inert]) ~ .scribble-loop{visibility:hidden}
+@media(max-width:600px) and (min-height:541px){
+  .hero-heading:not([inert]) ~ :is(.card-one,.card-two){
+    width:min(21vw,8svh);
+    top:19%;
+  }
+  .hero-heading .eyebrow{visibility:hidden}
+}
+@media(max-width:600px) and (min-height:541px) and (max-height:700px){
+  .hero-heading{top:31%}
+  .hero-heading:not([inert]) ~ .paper-note{display:none}
+}
+@media(min-width:901px) and (max-height:620px) and (min-height:541px){
+  .hero-heading{top:24%}
+  .hero-heading h1{font-size:14svh}
 }
