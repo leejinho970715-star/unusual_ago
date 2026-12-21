@@ -58,14 +58,35 @@
       this.panel = document.createElement(interactive ? 'button' : 'div');
       if (interactive) {
         this.panel.type = 'button';
-        this.panel.addEventListener('click', () => this.show(types[(types.indexOf(this.code)+1)%types.length]));
+        this.panel.addEventListener('click', () => this.nextType());
+        this.observer = new IntersectionObserver(([entry]) => {
+          this.inView = entry.isIntersecting;
+          this.schedule();
+        });
+        this.observer.observe(this);
+        document.addEventListener('visibilitychange', this.schedule);
       } else this.panel.setAttribute('role','status');
       this.replaceChildren(this.panel);
       this.show(this.dataset.type || 'INFJ');
     }
+    disconnectedCallback() {
+      clearTimeout(this.timer);
+      this.observer?.disconnect();
+      document.removeEventListener('visibilitychange', this.schedule);
+    }
+    nextType() {
+      this.show(types[(types.indexOf(this.code) + 1) % types.length]);
+    }
+    schedule = () => {
+      clearTimeout(this.timer);
+      if (this.inView && !document.hidden && this.isConnected) {
+        this.timer = setTimeout(() => this.nextType(), 3000);
+      }
+    };
     show(code) {
       if (!types.includes(code)) return;
       this.code = code;
+      this.schedule();
       const next = this.hasAttribute('preview') ? '다음 유형 ↻' : '';
       this.panel.innerHTML = `${portrait(code)}<span class="cat-talk"><strong>${code} <small>${next}</small></strong>${looks[code][3]}</span>`;
     }
