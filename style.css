@@ -989,3 +989,15 @@ body {
     .weekly-banner-adv { grid-template-columns: 1fr; }
     .match-selectors { flex-direction: column; }
 }
+
+/* Center tablet and desktop content without changing mobile spacing. */
+@media (min-width: 768px) {
+  .section-container, .nav-container { width: min(80%, 1600px); max-width: 1600px; padding-inline: 0; }
+  body .studio-nav, .footer-adv { padding-inline: max(10%, (100% - 1600px) / 2); }
+  .footer-container { max-width: 1600px; }
+}
+@media (min-width: 768px) and (max-width: 1200px) {
+  .studio-nav .nav-edition { display: none; }
+  body .studio-nav, .studio-nav nav { gap: 12px; }
+  .studio-nav nav a, .studio-nav nav button { font-size: 12px; }
+}
