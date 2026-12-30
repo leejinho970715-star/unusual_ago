@@ -180,7 +180,7 @@
                     </div>
 
                     <p id="quiz-result-desc" class="result-text">서정적인 롱 드레이프 실루엣과 차분한 버건디 &amp; 딥 플럼의 조화로운 감성.</p>
-                    <button id="quiz-explore-btn" class="btn btn-adv-orange btn-full" onclick="openTypeArchive(currentQuizMbti)">
+                    <a href="#style-edit" class="btn btn-adv-orange btn-full">내 유형의 무신사 코디 보기 ↓</a><button id="quiz-explore-btn" class="btn btn-adv-orange btn-full" onclick="openTypeArchive(currentQuizMbti)">
                         Explore INFJ Style Archive <i class="fa-solid fa-chevron-right"></i>
                     </button>
                 </div>
@@ -188,7 +188,8 @@
         </section>
 
         <!-- 03. 16 TYPES COLLECTION (WITH FASHION EXAMPLE IMAGES) -->
-        <section id="types-collection" class="section-container">
+        <div id="style-edit"></div>
+<section id="types-collection" class="section-container">
             <div class="section-title-wrap">
                 <span class="adv-tag">03. ARCHIVE LIBRARY</span>
                 <h2 class="adv-section-title" data-typing-title>16 TYPES COLLECTION</h2>
@@ -429,7 +430,7 @@
 
     <!-- App Logic -->
     <script src="fashion-styles.js"></script>
-    <script src="app.js"></script>
+    <script src="app.js?v=outfit"></script><script type="module" src="outfit.js"></script>
     <script src="motion.js"></script>
     <script src="assets/vendor/gsap.min.js"></script>
     <script src="assets/vendor/ScrollTrigger.min.js"></script>

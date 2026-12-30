@@ -395,6 +395,7 @@ function updateQuizResult() {
     if (!data) return;
 
     document.getElementById('quiz-result-code').innerText = data.code;
+    document.getElementById('style-edit')?.choose?.(data.code);
     document.getElementById('quiz-result-title').innerText = `${data.name} (${data.mood})`;
     document.getElementById('quiz-result-img').src = fashionFor(data.code).image;
     document.getElementById('quiz-result-img').alt = `${data.code} ${currentFashionStyle === 'women' ? '여성' : '남성'} 스타일 전신 화보`;
@@ -495,6 +496,11 @@ function openTypeArchive(code) {
         </div>
     `;
 
+    const outfitLink=document.createElement('button')
+    outfitLink.className='btn btn-adv-orange btn-full'
+    outfitLink.textContent=data.code+' 무신사 코디 보기 ↓'
+    outfitLink.onclick=()=>{closeModal('archive-modal');const section=document.querySelector('#style-edit');section.choose(data.code);section.scrollIntoView()}
+    body.append(outfitLink)
     document.getElementById('archive-modal').classList.remove('hidden');
 }
 
