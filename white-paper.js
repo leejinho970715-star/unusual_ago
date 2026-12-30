@@ -39,3 +39,13 @@
     target?.focus({preventScroll:true});
   });
 })();
+
+// Shared footer on the storefront and project pages.
+;(() => {
+  const info = document.querySelector("footer .brand-purpose > div")
+  if (!info || info.querySelector(".brand-info")) return
+  const credits = [...info.closest("footer").querySelectorAll("p")].find(p => p.textContent.includes("©"))
+  if (credits?.textContent.includes("©")) credits.remove()
+  info.querySelector("p")?.remove()
+  info.insertAdjacentHTML("beforeend", "<div class=\"brand-info\"><p>UNUSUAL AGO는 MBTI로 나만의 옷 취향을 탐색하는 패션 포트폴리오입니다.</p><p>패션 유형 테스트를 해 보고, 16가지 유형별로 색과 실루엣이 어떻게 달라지는지 비교해 보세요.</p><p>자체 컬렉션에서 마음에 드는 스타일을 찾았다면, 무신사 추천 코너에서 비슷한 분위기의 다른 브랜드 제품과 코디도 살펴보세요.</p><div class=\"brand-credits\"><strong>© 2026 UNUSUAL AGO. All rights reserved.</strong><span>Designed &amp; Developed By EungyuLee</span><span>문의 : <a href=\"mailto:leejinho970715@gmail.com\">leejinho970715@gmail.com</a></span></div><p class=\"brand-notice\">UNUSUAL AGO는 무신사 입점 상품을 소개하는 비공식 개인 포트폴리오입니다.<br>무신사 및 소개된 입점 브랜드와 제휴한 서비스가 아닙니다.</p></div>")
+})()
